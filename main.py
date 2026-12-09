@@ -31,6 +31,12 @@ CALL = (
 
 
 def main() -> None:
+    # One-line gate: the entry must be exactly one sentence, short
+    # enough to read at a glance and long enough to carry level + day
+    # + catalyst. Fail loudly here instead of shipping a malformed call.
+    assert CALL.endswith("."), "call must end with a full stop"
+    assert 1 <= len(CALL) <= 160, f"call length {len(CALL)} outside 1-160"
+    assert ". " not in CALL, "call must be exactly one sentence"
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
